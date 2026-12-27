@@ -1,0 +1,637 @@
+{
+ "redeems": [
+  {
+   "group": "Fun on stream",
+   "blurb": "Type the command in chat. Your points are taken and it happens on stream.",
+   "items": [
+    {
+     "name": "hydrate",
+     "price": 175,
+     "desc": "Make her drink some water."
+    },
+    {
+     "name": "sample",
+     "price": 500,
+     "desc": "Send her your DNA sample."
+    },
+    {
+     "name": "toss",
+     "price": 200,
+     "desc": "Throw a toy at her."
+    },
+    {
+     "name": "barrage",
+     "price": 1500,
+     "desc": "Throw a bunch of things at her. Bad Buppy!"
+    },
+    {
+     "name": "poledance",
+     "price": 4000,
+     "desc": "She dances for 2 minutes for you."
+    }
+   ]
+  },
+  {
+   "group": "Make her talk",
+   "blurb": "Two ways to make her say something. \"say\" is the stream's AI voice and happens right away. \"Speak\" is Buppy saying it herself.",
+   "items": [
+    {
+     "name": "say",
+     "price": 200,
+     "desc": "Redeem it, then type your message in chat within 45 seconds. Up to 200 characters. One go per minute."
+    },
+    {
+     "name": "Speak",
+     "price": 5000,
+     "desc": "I'll say what you want, but nothing offensive."
+    }
+   ]
+  },
+  {
+   "group": "Buppy does it live",
+   "blurb": "Buppy sees these and does them on stream. She can say no and refund you.",
+   "items": [
+    {
+     "name": "Bootycam",
+     "price": 2000,
+     "desc": "Buppy turns on the bootycam for 10 minutes."
+    },
+    {
+     "name": "420",
+     "price": 500,
+     "desc": "Make Buppy smoke a bowl."
+    },
+    {
+     "name": "Flash",
+     "price": 1000,
+     "desc": "Give chat a peek."
+    },
+    {
+     "name": "FluffyBupper",
+     "price": 1500,
+     "desc": "Make Buppy turn on her FluffyButter mode and have her CPU cry out in horror."
+    },
+    {
+     "name": "Paw",
+     "price": 1000,
+     "desc": "Give paw!"
+    },
+    {
+     "name": "kiss",
+     "price": 2000,
+     "desc": "A kiss from me to you!"
+    },
+    {
+     "name": "group howl!",
+     "price": 1000,
+     "desc": "A group howl."
+    },
+    {
+     "name": "puppy pose",
+     "price": 5000,
+     "desc": "A puppy pose."
+    },
+    {
+     "name": "naked guest",
+     "price": 3000,
+     "desc": "Buppy's guest gets naked for 10 minutes."
+    },
+    {
+     "name": "SpankSelf",
+     "price": 20000,
+     "desc": "Make Buppy spank herself live on twisted camera."
+    },
+    {
+     "name": "Get your tail in vr!",
+     "price": 15000,
+     "desc": "I'll end what I'm doing and hop in VR. Buppy can veto this and refund you."
+    },
+    {
+     "name": "HumpDaBuppy",
+     "price": 50000,
+     "desc": "This does nothing on screen. It just lets Buppy know you want to hump her."
+    },
+    {
+     "name": "Edible",
+     "price": 500,
+     "desc": "Only when one is available."
+    }
+   ]
+  },
+  {
+   "group": "Outfits and poses",
+   "blurb": "Redeem it, then tell Buppy which option you want in chat.",
+   "items": [
+    {
+     "name": "Outfit",
+     "price": 3000,
+     "desc": "Change my outfit! Options: casual, scifi, bikini, schoolgirl, bodysuit."
+    },
+    {
+     "name": "OutfitNSFW",
+     "price": 10000,
+     "desc": "Change my outfit into something skimpy or lewd! Options: undies, casual, scifi, skimpy bikini, bodysuit."
+    },
+    {
+     "name": "Pose!",
+     "price": 10000,
+     "desc": "Pick a pose from the gallery for me to perform (VR only). Named poses: Arched Back, On All Fours, Hand Behind Head, Side Sit, Kneeling Spread, Relaxed Sit, Kneeling Forward, Butterfly Sit, Side Recline, Forward Bend Variation, Mirror Selfie Pose, High Kick, Seated Open Pose."
+    },
+    {
+     "name": "Pose!",
+     "price": 10000,
+     "title": "Pose! (numbered gallery)",
+     "desc": "The numbered pose sheet works too. Just say a number from 1 to 25."
+    }
+   ]
+  },
+  {
+   "group": "Strip menu",
+   "blurb": "Each one takes that piece off for 10 minutes, then it goes back on by itself. Type !doll to see what she is wearing right now.",
+   "items": [
+    {
+     "name": "strip top",
+     "price": 3000,
+     "desc": "Top off."
+    },
+    {
+     "name": "strip bottom",
+     "price": 4000,
+     "desc": "Bottoms off."
+    },
+    {
+     "name": "strip dress",
+     "price": 5000,
+     "desc": "Dress off."
+    },
+    {
+     "name": "strip bodysuit",
+     "price": 5000,
+     "desc": "Bodysuit off."
+    },
+    {
+     "name": "strip bra",
+     "price": 3500,
+     "desc": "Bra off."
+    },
+    {
+     "name": "strip panties",
+     "price": 4500,
+     "desc": "Panties off."
+    },
+    {
+     "name": "strip jacket",
+     "price": 1500,
+     "desc": "Jacket off."
+    },
+    {
+     "name": "strip legwear",
+     "price": 1500,
+     "desc": "Legwear off."
+    },
+    {
+     "name": "strip shoes",
+     "price": 1000,
+     "desc": "Shoes off."
+    },
+    {
+     "name": "strip sleeves",
+     "price": 750,
+     "desc": "Sleeves off."
+    },
+    {
+     "name": "strip gloves",
+     "price": 750,
+     "desc": "Gloves off."
+    },
+    {
+     "name": "strip outfit",
+     "price": 5500,
+     "desc": "One-piece outfits (bikini, silks) off."
+    },
+    {
+     "name": "strip necklace",
+     "price": 500,
+     "desc": "Necklace off."
+    },
+    {
+     "name": "strip head acc",
+     "price": 500,
+     "desc": "Head accessories off."
+    },
+    {
+     "name": "strip body acc",
+     "price": 750,
+     "desc": "Body accessories off."
+    },
+    {
+     "name": "strip leg acc",
+     "price": 750,
+     "desc": "Leg accessories off."
+    },
+    {
+     "name": "naked",
+     "price": 6000,
+     "desc": "The whole current outfit off, accessories too."
+    }
+   ]
+  },
+  {
+   "group": "Avatar coins",
+   "blurb": "For the avatar shop and the coin minigames.",
+   "items": [
+    {
+     "name": "coins",
+     "price": 500,
+     "desc": "Turns 500 points into 100 avatar coins."
+    }
+   ]
+  }
+ ],
+ "commands": [
+  {
+   "group": "Points and redeems",
+   "blurb": "These are answered by the chat bot.",
+   "items": [
+    {
+     "cmd": "!redeem <reward>",
+     "desc": "Spend your points on a redeem. See the Redeems tab."
+    },
+    {
+     "cmd": "!rewards",
+     "desc": "The bot lists the redeems."
+    },
+    {
+     "cmd": "!points",
+     "desc": "Shows how many points you have."
+    },
+    {
+     "cmd": "!points send <user> <amount>",
+     "desc": "Give some of your points to a friend."
+    },
+    {
+     "cmd": "!menu",
+     "desc": "The strip menu with prices."
+    },
+    {
+     "cmd": "!menu more",
+     "desc": "The second page of the strip menu."
+    },
+    {
+     "cmd": "!doll",
+     "desc": "Shows on stream what she is wearing right now."
+    }
+   ]
+  },
+  {
+   "group": "Avatar coins",
+   "blurb": "Coins are what the avatar shop and the coin minigames use.",
+   "items": [
+    {
+     "cmd": "!redeem coins",
+     "desc": "Turn points into coins (500 points = 100 coins)."
+    },
+    {
+     "cmd": "!coins",
+     "desc": "Shows your coin balance on stream for a few seconds. !balance does the same."
+    },
+    {
+     "cmd": "!cashout <coins>",
+     "desc": "Ask to turn coins back into points (1 coin = 3 points). Buppy approves these by hand."
+    },
+    {
+     "cmd": "!currency give <user> <coins>",
+     "desc": "Send some of your coins to someone else."
+    }
+   ]
+  },
+  {
+   "group": "Your avatar",
+   "blurb": "Buy things on the shop tabs first. Copy the commands from there.",
+   "items": [
+    {
+     "cmd": "!avatar <name>",
+     "desc": "Switch to an avatar you own."
+    },
+    {
+     "cmd": "!<set> <piece>",
+     "desc": "Wear a piece of gear you own, for example !botHats crown."
+    },
+    {
+     "cmd": "!color <name>",
+     "desc": "Wear a colour you own."
+    },
+    {
+     "cmd": "!nametag <name>",
+     "desc": "Wear a nametag you own."
+    },
+    {
+     "cmd": "!avatar random",
+     "desc": "Pick a random avatar. !color random and !gear random work the same way."
+    },
+    {
+     "cmd": "!hideavatar",
+     "desc": "Hide your avatar. Type it again to bring it back."
+    }
+   ]
+  },
+  {
+   "group": "Free actions",
+   "blurb": "Free for everyone. Which ones work depends on your avatar.",
+   "items": [
+    {
+     "cmd": "!jump",
+     "desc": "Jump. Also how you catch the stars in a star game."
+    },
+    {
+     "cmd": "!dance",
+     "desc": "Dance."
+    },
+    {
+     "cmd": "!fart",
+     "desc": "Let one rip."
+    },
+    {
+     "cmd": "!hug <user>",
+     "desc": "Walk over and hug someone's avatar."
+    },
+    {
+     "cmd": "!attack <user>",
+     "desc": "Attack someone's avatar."
+    },
+    {
+     "cmd": "!sit",
+     "desc": "Sit down."
+    },
+    {
+     "cmd": "!stand",
+     "desc": "Stand back up."
+    },
+    {
+     "cmd": "!left <distance>",
+     "desc": "Walk left. Add a number for how far, for example !left 5."
+    },
+    {
+     "cmd": "!right <distance>",
+     "desc": "Walk right. Add a number for how far, for example !right 5."
+    },
+    {
+     "cmd": "!lurk",
+     "desc": "Animal Crossing villagers only.",
+     "tag": "villagers"
+    },
+    {
+     "cmd": "!yes",
+     "desc": "Tiny bots only.",
+     "tag": "bots"
+    },
+    {
+     "cmd": "!no",
+     "desc": "Tiny bots only.",
+     "tag": "bots"
+    }
+   ]
+  },
+  {
+   "group": "Play with others",
+   "blurb": "Some of these cost coins or put coins on the line.",
+   "items": [
+    {
+     "cmd": "!climb <user>",
+     "desc": "Climb on someone's avatar. Everyone can stack into a tower."
+    },
+    {
+     "cmd": "!sling <angle> <power>",
+     "desc": "Fling yourself. Angle 90 is straight up, power 100 is full power. Example: !sling 90 100"
+    },
+    {
+     "cmd": "!bomb",
+     "desc": "Drop a bomb on yourself.",
+     "tag": "costs coins"
+    },
+    {
+     "cmd": "!bomb <user>",
+     "desc": "Drop a bomb on someone else. Costs 10 coins.",
+     "tag": "costs coins"
+    },
+    {
+     "cmd": "!slots <coins>",
+     "desc": "Spin the slot machine with coins on the line.",
+     "tag": "coins on the line"
+    },
+    {
+     "cmd": "!bet <coins> <bet>",
+     "desc": "Roulette. Bet on red, black, odd, even, green, 1st12, 2nd12, 3rd12 or a number from 0 to 36. Example: !bet 50 red",
+     "tag": "coins on the line"
+    },
+    {
+     "cmd": "!duel <user> <coins>",
+     "desc": "Challenge someone. They have to type !accept before it starts. Use 0 for a friendly duel.",
+     "tag": "coins on the line"
+    },
+    {
+     "cmd": "!accept",
+     "desc": "Accept a duel someone challenged you to."
+    },
+    {
+     "cmd": "!join <class>",
+     "desc": "Join a boss fight while one is running. Pick a class from the list below."
+    },
+    {
+     "cmd": "!roll <dice>",
+     "desc": "Roll dice, for example !roll 1d20."
+    },
+    {
+     "cmd": "!8ball <question>",
+     "desc": "Ask the magic 8 ball."
+    }
+   ]
+  },
+  {
+   "group": "Boss fight classes",
+   "blurb": "These are the classes in the game files. Join one when a boss fight is running.",
+   "items": [
+    {
+     "cmd": "!join bard",
+     "desc": "Join the fight as a bard."
+    },
+    {
+     "cmd": "!join druid",
+     "desc": "Join the fight as a druid."
+    },
+    {
+     "cmd": "!join mage",
+     "desc": "Join the fight as a mage."
+    },
+    {
+     "cmd": "!join necromancer",
+     "desc": "Join the fight as a necromancer."
+    },
+    {
+     "cmd": "!join priest",
+     "desc": "Join the fight as a priest."
+    },
+    {
+     "cmd": "!join ranger",
+     "desc": "Join the fight as a ranger."
+    },
+    {
+     "cmd": "!join warrior",
+     "desc": "Join the fight as a warrior."
+    }
+   ]
+  }
+ ],
+ "note": "Stream Avatars cannot talk back in pomf.tv chat, so commands that only show a list (like !show, !shop and !leaderboard) will look like nothing happened. To see your coins, use !coins. It shows on stream for a few seconds.",
+ "reference_title": "Mods and Buppy: command reference",
+ "reference_blurb": "Hidden by default. Only mods and Buppy can use these.",
+ "reference": [
+  {
+   "group": "Things Buppy uses a lot",
+   "items": [
+    {
+     "cmd": "!rewards add \"<name>\" <cost> [description]",
+     "desc": "Add a redeem. Use !rewards update and !rewards remove to change or delete one. The description cannot start with a number.",
+     "tag": "bot"
+    },
+    {
+     "cmd": "!commands add <name> <response>",
+     "desc": "Add a simple text command.",
+     "tag": "bot"
+    },
+    {
+     "cmd": "!points give <user> <amount>",
+     "desc": "Give points. This is also how a !cashout is approved: send the exact line the relay window shows.",
+     "tag": "bot"
+    },
+    {
+     "cmd": "!cashdeny <name>",
+     "desc": "Refuse a cash-out request.",
+     "tag": "Buppy"
+    },
+    {
+     "cmd": "!cashouts",
+     "desc": "List waiting cash-outs in the relay window.",
+     "tag": "Buppy"
+    },
+    {
+     "cmd": "!give <name> <coins>",
+     "desc": "Hand someone avatar coins without a redeem.",
+     "tag": "Buppy"
+    },
+    {
+     "cmd": "!skipvoice",
+     "desc": "Stops the AI voice and clears the queue.",
+     "tag": "Buppy"
+    },
+    {
+     "cmd": "!currency add <user|all> <coins>",
+     "desc": "Give avatar coins to one person or everybody."
+    },
+    {
+     "cmd": "!currency remove <user> <coins>",
+     "desc": "Take avatar coins away."
+    }
+   ]
+  },
+  {
+   "group": "Games and events",
+   "items": [
+    {
+     "cmd": "!boss",
+     "desc": "Start a boss fight."
+    },
+    {
+     "cmd": "!battleroyale",
+     "desc": "Start a battle royale with everyone on screen."
+    },
+    {
+     "cmd": "!basketball",
+     "desc": "Start the basketball game."
+    },
+    {
+     "cmd": "!spawn game <bounty> [count]",
+     "desc": "Spawn moving stars. Viewers catch them with !jump and win the bounty in coins. Example: !spawn game 10 13 spawns 13 stars worth 10 each."
+    },
+    {
+     "cmd": "!arena",
+     "desc": "Listed in the app. Not in the public docs, so try it and see."
+    },
+    {
+     "cmd": "!firework",
+     "desc": "Listed in the app. Not in the public docs, so try it and see."
+    }
+   ]
+  },
+  {
+   "group": "Moving avatars around",
+   "items": [
+    {
+     "cmd": "!mass <command>",
+     "desc": "Make every avatar on screen run a command at once, for example !mass climb random."
+    },
+    {
+     "cmd": "!change <user> <command>",
+     "desc": "Run a command as another viewer."
+    },
+    {
+     "cmd": "!throw @user",
+     "desc": "Throw your avatar at someone. !throw @user1 @user2 throws the first at the second. !throw 0.5 0.5 throws at a spot on screen."
+    },
+    {
+     "cmd": "!explode <user>",
+     "desc": "Blow an avatar up. It comes back soon after."
+    },
+    {
+     "cmd": "!scale <user> <size>",
+     "desc": "Make an avatar bigger or smaller. 2 is twice the size."
+    },
+    {
+     "cmd": "!freeze <user> <seconds>",
+     "desc": "Freeze an avatar in place."
+    },
+    {
+     "cmd": "!pin <user> <x> <y> <seconds>",
+     "desc": "Pin an avatar to a spot on screen. 0.5 0.5 is the middle. !pin remove <user> frees it."
+    },
+    {
+     "cmd": "!screensaver <seconds>",
+     "desc": "Every avatar bounces around like a screensaver. !screensaver cancel stops it."
+    },
+    {
+     "cmd": "!shoutout <user>",
+     "desc": "Put someone's avatar on display."
+    },
+    {
+     "cmd": "!spawn <title>",
+     "desc": "Spawn an avatar by title. !spawn remove <title> takes it away."
+    }
+   ]
+  },
+  {
+   "group": "People and lists",
+   "items": [
+    {
+     "cmd": "!mod add <user>",
+     "desc": "Make someone a moderator for avatar commands."
+    },
+    {
+     "cmd": "!whitelist add <user>",
+     "desc": "Whitelist a viewer."
+    },
+    {
+     "cmd": "!blacklist add <user>",
+     "desc": "Blacklist a viewer."
+    },
+    {
+     "cmd": "!leaderboard exclude <user>",
+     "desc": "Keep someone off the leaderboard."
+    },
+    {
+     "cmd": "!game exclude <user>",
+     "desc": "Keep someone out of the games."
+    }
+   ]
+  }
+ ]
+}

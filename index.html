@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuppyPuppy Stream Hub</title>
+<meta name="claude:search" content="A click-to-copy hub for a streamer's chat. It lists the point redeems, every chat command, and an avatar shop with pixel-art avatars, outfits, hair, wings and colours grouped by which avatar can wear them. Clicking a card copies the chat command. Purple pixel-game look, like an in-game item shop.">
+<style>
+:root{--bg:#17122a;--panel:#241b40;--panel2:#2d2250;--ink:#f3eeff;--mute:#a99fcf;--line:#3d3068;--gold:#ffcf4a;--pink:#ff7ac6;--ok:#6be6a8}
+@media (prefers-color-scheme:light){:root{--bg:#f4f0ff;--panel:#fff;--panel2:#ebe4ff;--ink:#241b40;--mute:#6a5f94;--line:#d3c8f5;--gold:#b8860b;--pink:#c2338a;--ok:#16895a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:26px 18px 10px;max-width:1100px;margin:0 auto}
+h1{margin:0 0 4px;font-size:28px;letter-spacing:.3px}
+h1 span{color:var(--pink)}
+.sub{color:var(--mute);margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.steps b{color:var(--gold)}
+code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+</style>
+<header>
+  <h1>BuppyPuppy <span>Stream Hub</span></h1>
+  <p class="sub">Redeems, chat commands and the avatar shop. Click anything to copy the command, then paste it into pomf.tv chat.</p>
+  <ul class="steps">
+    <li><b>1. Points.</b> Watching and chatting earns points. Spend them with <code>!redeem</code> and the name of a redeem.</li>
+    <li><b>2. Coins.</b> Type <code>!redeem coins</code> (<span id="rate1"></span>) for the avatar shop. Coins can be won from minigames but aren't generated passively.</li>
+    <li><b>3. Click a card.</b> It copies the command. Paste it in chat and send. Shop items also show the command to wear them.</li>
+    <li><b>4. Too many coins?</b> Type <code>!cashout 100</code> to turn coins back into points (<span id="rate2"></span>). Buppy approves them by hand.</li>
+  </ul>
+  <p class="sub" style="margin-top:12px">Animations are free for everyone. The Commands tab lists them all.</p>
+</header>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 18px}
+.bar-in{max-width:1100px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit}
+.tab[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
+#q{margin-left:auto;min-width:200px;flex:1 1 200px;max-width:320px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+main{max-width:1100px;margin:0 auto;padding:14px 18px 80px}
+.blurb{color:var(--mute);margin:4px 0 14px}
+h2{font-size:19px;margin:26px 0 8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 small{color:var(--mute);font-weight:400;font-size:13px}
+h3{font-size:15px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 6px 8px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .12s,border-color .12s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--pink);outline:none}
+.ic{width:72px;height:72px;background-repeat:no-repeat;image-rendering:pixelated}
+.nm{text-transform:capitalize;font-size:12.5px;line-height:1.2;word-break:break-word;min-height:30px;display:flex;align-items:center}
+.pr{color:var(--gold);font-weight:700;font-size:13px}
+.pr.free{color:var(--ok)}
+.sw{display:flex;gap:3px;height:72px;align-items:center}
+.sw i{width:20px;height:44px;border-radius:5px;border:1px solid rgba(0,0,0,.25)}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0}
+summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\25B8";color:var(--pink)}
+details[open]>summary::before{content:"\25BE"}
+summary small{color:var(--mute);font-weight:400}
+.body{padding:4px 12px 12px}
+.who{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.who span{font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ok);color:#06281a;padding:10px 16px;border-radius:12px;font-weight:600;max-width:92vw;transition:all .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#toast code{background:rgba(255,255,255,.55);color:#06281a}
+.empty{color:var(--mute);padding:20px 0}
+.note{font-size:12px;color:var(--mute);margin-top:30px}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:12px;align-items:center;text-align:left;width:100%;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .12s}
+.row:hover,.row:focus-visible{border-color:var(--pink);outline:none}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px}
+.row .l{flex:1;min-width:0}
+.row .t{font-weight:600;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;word-break:break-word}
+.row .d{color:var(--mute);font-size:13px;margin-top:2px}
+.row .p{color:var(--gold);font-weight:700;white-space:nowrap}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute);margin-left:6px;font-family:system-ui,sans-serif;font-weight:400;white-space:nowrap}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.warn{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--mute);font-size:13px;margin:14px 0}
+</style>
+<div class="bar"><div class="bar-in" id="tabs" role="tablist"></div></div>
+<main id="main"><p class="empty">Loading the shop...</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<p class="note" style="max-width:1100px;margin:0 auto;padding:0 18px 40px">Redeem prices are in points. Shop prices are in avatar coins. Copy commands with the cards rather than typing them, so the names match.</p>
+<script>
+// ---- change these if the exchange rates change ----
+const CFG = { pointsPerExchange: 500, coinsPerExchange: 100, cashoutPointsPerCoin: 3 };
+document.getElementById('rate1').textContent = CFG.pointsPerExchange + ' points = ' + CFG.coinsPerExchange + ' coins';
+document.getElementById('rate2').textContent = '1 coin = ' + CFG.cashoutPointsPerCoin + ' points';
+
+let DATA = null, HUB = null, TAB = null, QUERY = '';
+const $ = (s, r) => (r || document).querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
+const tidy = (s) => String(s).replace(/[-_]/g, ' ');
+
+function icon(i) {
+  const d = el('div', 'ic');
+  if (i >= 0) {
+    const x = (i % DATA.cols) * DATA.cell, y = Math.floor(i / DATA.cols) * DATA.cell;
+    d.style.backgroundImage = 'url(atlas.webp)'; d.style.backgroundPosition = '-' + x + 'px -' + y + 'px';
+  }
+  return d;
+}
+let toastT;
+function toast(cmd, ok, wear) {
+  const t = $('#toast'); t.textContent = '';
+  t.append(document.createTextNode(ok ? 'Copied! Paste in chat: ' : 'Copy this into chat: '));
+  t.append(el('code', '', cmd));
+  if (wear) { t.append(document.createTextNode('  then wear it: ')); t.append(el('code', '', wear)); }
+  t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4200);
+}
+async function copy(cmd, wear) {
+  try { await navigator.clipboard.writeText(cmd); toast(cmd, true, wear); return; } catch (e) { /* fall through */ }
+  try {
+    const a = document.createElement('textarea'); a.value = cmd; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(cmd, ok, wear);
+  } catch (e) { toast(cmd, false, wear); }
+}
+function card(opts) {            // opts: {name, price, buy, img | swatches}
+  const b = el('button', 'card'); b.type = 'button'; b.title = opts.buy;
+  if (opts.sw) { const s = el('div', 'sw'); opts.sw.forEach((c) => { const i = document.createElement('i'); i.style.background = c; s.append(i); }); b.append(s); }
+  else b.append(icon(opts.img));
+  b.append(el('div', 'nm', opts.name));
+  b.append(el('div', 'pr' + (opts.price ? '' : ' free'), opts.price ? opts.price + ' coins' : 'free'));
+  b.addEventListener('click', () => copy(opts.buy, opts.wear));
+  return b;
+}
+const match = (...parts) => !QUERY || parts.join(' ').toLowerCase().includes(QUERY);
+
+function gearSet(s) {
+  const items = s.pieces.filter((p) => match(p.name, s.set));
+  if (!items.length) return null;
+  const d = el('details'); if (QUERY) d.open = true;
+  const sm = el('summary'); sm.append(el('span', '', tidy(s.set)), el('small', '', items.length + ' items, ' + s.price + ' coins each'));
+  d.append(sm);
+  let filled = false;
+  const fill = () => {
+    if (filled) return; filled = true;
+    const b = el('div', 'body'), g = el('div', 'grid');
+    items.forEach((p) => g.append(card({ name: tidy(p.name), price: s.price, img: p.img, buy: '!buy ' + s.set + ' ' + p.id, wear: '!' + s.set + ' ' + p.id })));
+    b.append(g); d.append(b);
+  };
+  d.addEventListener('toggle', () => { if (d.open) fill(); }); if (d.open) fill();
+  return d;
+}
+function avatarGrid(list) {
+  const items = list.filter((a) => match(a.name, a.id));
+  if (!items.length) return null;
+  const g = el('div', 'grid');
+  items.forEach((a) => g.append(card({ name: a.name, price: a.price, img: a.img, buy: '!buy avatar ' + a.id, wear: '!avatar ' + a.id })));
+  return g;
+}
+function section(title, small) { const h = el('h2', '', title); if (small) h.append(el('small', '', small)); return h; }
+
+function renderGroup(g) {
+  const m = $('#main'); m.textContent = '';
+  if (g.blurb) m.append(el('p', 'blurb', g.blurb));
+  const av = avatarGrid(g.avatars);
+  if (av) { m.append(section('Avatars', g.avatars.length + ' to pick from')); m.append(av); }
+  const cols = g.colors.filter((c) => match(c.name, 'colour color'));
+  if (cols.length) {
+    m.append(section('Colours', 'works on everyone in this group'));
+    const gr = el('div', 'grid');
+    cols.forEach((c) => gr.append(card({ name: tidy(c.name), price: c.price, sw: c.sw, buy: '!buy color ' + c.id, wear: '!color ' + c.id })));
+    m.append(gr);
+  }
+  const sets = g.gear.map(gearSet).filter(Boolean);
+  if (sets.length) { m.append(section('Gear', 'tap a section to open it')); sets.forEach((d) => m.append(d)); }
+  if (!av && !cols.length && !sets.length) m.append(el('p', 'empty', 'Nothing matches that search here.'));
+}
+function renderAC() {
+  const m = $('#main'); m.textContent = '';
+  m.append(el('p', 'blurb', 'Every villager can wear the shared gear. Each animal also has outfits only that species can wear.'));
+  const sh = DATA.shared.sets.map(gearSet).filter(Boolean);
+  if (sh.length) { m.append(section('Shared gear', 'every villager can wear these')); sh.forEach((d) => m.append(d)); }
+  let any = sh.length > 0;
+  DATA.groups.filter((g) => g.key.startsWith('ac-')).forEach((g) => {
+    const av = avatarGrid(g.avatars), sets = g.gear.map(gearSet).filter(Boolean);
+    if (!av && !sets.length) return; any = true;
+    m.append(section(g.title.replace('AC: ', ''), g.avatars.map((a) => a.name).join(', ')));
+    if (av) m.append(av);
+    sets.forEach((d) => m.append(d));
+  });
+  if (!any) m.append(el('p', 'empty', 'Nothing matches that search here.'));
+}
+function row(o) {
+  const b = el('button', 'row'); b.type = 'button'; b.title = o.copy;
+  const l = el('div', 'l'), t = el('div', 't', o.title);
+  if (o.tag) t.append(el('span', 'chip', o.tag));
+  l.append(t); if (o.desc) l.append(el('div', 'd', o.desc)); b.append(l);
+  if (o.price != null) b.append(el('div', 'p', o.price.toLocaleString() + ' pts'));
+  b.addEventListener('click', () => copy(o.copy, o.wear));
+  return b;
+}
+const startOf = (c) => { const i = c.indexOf('<'); return i < 0 ? c : c.slice(0, i); };
+function hubGroups(list, mk) {
+  const m = $('#main'); m.textContent = ''; let any = false;
+  list.forEach((g) => {
+    const items = g.items.filter((i) => match(i.name || i.cmd, i.title, i.desc, g.group));
+    if (!items.length) return; any = true;
+    m.append(section(g.group)); if (g.blurb) m.append(el('p', 'blurb', g.blurb));
+    const w = el('div', 'rows'); items.forEach((i) => w.append(mk(i))); m.append(w);
+  });
+  if (!any) m.append(el('p', 'empty', 'Nothing matches that search here.'));
+  return m;
+}
+function renderRedeems() {
+  hubGroups(HUB.redeems, (i) => row({ title: i.title || i.name, desc: i.desc, price: i.name === 'coins' ? CFG.pointsPerExchange : i.price, copy: '!redeem ' + i.name }));
+}
+function renderCommands() {
+  const m = hubGroups(HUB.commands, (i) => row({ title: i.cmd, desc: i.desc, tag: i.tag, copy: startOf(i.cmd).trimEnd() + (i.cmd.includes('<') ? ' ' : '') }));
+  if (HUB.note) m.append(el('p', 'warn', HUB.note));
+  if (HUB.reference) {
+    const d = el('details', 'ref'); if (QUERY) d.open = true;
+    const sm = el('summary'); sm.append(el('span', '', HUB.reference_title || 'Reference'), el('small', '', HUB.reference_blurb || '')); d.append(sm);
+    const b = el('div', 'body'); let any = false;
+    HUB.reference.forEach((g) => {
+      const items = g.items.filter((i) => match(i.cmd, i.desc, g.group)); if (!items.length) return; any = true;
+      b.append(section(g.group)); const w = el('div', 'rows');
+      items.forEach((i) => w.append(row({ title: i.cmd, desc: i.desc, tag: i.tag, copy: startOf(i.cmd).trimEnd() + (i.cmd.includes('<') ? ' ' : '') })));
+      b.append(w);
+    });
+    d.append(b); if (any || !QUERY) m.append(d);
+  }
+}
+function render() {
+  if (!DATA) return;
+  if (TAB === 'redeems') renderRedeems(); else if (TAB === 'commands') renderCommands();
+  else if (TAB === 'ac') renderAC(); else renderGroup(DATA.groups.find((g) => g.key === TAB));
+}
+function tabs() {
+  const t = $('#tabs'); t.textContent = '';
+  const list = [['redeems', 'Redeems'], ['commands', 'Commands'], null].concat(DATA.groups.filter((g) => !g.key.startsWith('ac-')).map((g) => [g.key, g.title]));
+  list.push(['ac', 'Animal Crossing']);
+  list.forEach((it) => {
+    if (!it) { t.append(el('span', 'sep')); return; }
+    const [k, n] = it;
+    const b = el('button', 'tab', n); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === TAB));
+    b.addEventListener('click', () => { TAB = k; try { location.hash = k; } catch (e) {} tabs(); render(); window.scrollTo(0, 0); });
+    t.append(b);
+  });
+  const q = el('input'); q.id = 'q'; q.type = 'search'; q.placeholder = 'Search this section...'; q.value = QUERY; q.setAttribute('aria-label', 'Search');
+  q.addEventListener('input', () => { QUERY = q.value.trim().toLowerCase(); render(); });
+  t.append(q);
+}
+Promise.all([fetch('shop-data.json').then((r) => r.json()), fetch('hub-data.json').then((r) => r.json())]).then(([d, hub]) => {
+  DATA = d; HUB = hub; const h = (location.hash || '').slice(1);
+  TAB = (h === 'ac' || h === 'redeems' || h === 'commands' || d.groups.some((g) => g.key === h && !g.key.startsWith('ac-'))) ? h : 'redeems';
+  tabs(); render();
+}).catch(() => { $('#main').textContent = 'The shop could not load. Try refreshing.'; });
+</script>
+</body>
+</html>
