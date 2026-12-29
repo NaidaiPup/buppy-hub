@@ -157,7 +157,7 @@ function gearSet(s) {
   const fill = () => {
     if (filled) return; filled = true;
     const b = el('div', 'body'), g = el('div', 'grid');
-    items.forEach((p) => g.append(card({ name: tidy(p.name), price: s.price, img: p.img, buy: ('!buy ' + s.set + ' ' + p.id).toLowerCase(), wear: ('!' + s.set + ' ' + p.id).toLowerCase() })));
+    items.forEach((p) => g.append(card({ name: tidy(p.name), price: s.price, img: p.img, buy: ('!buy gear ' + s.set + ' ' + p.id.replace(/ /g, ':')).toLowerCase(), wear: ('!' + s.set + ' ' + p.id.replace(/ /g, ':')).toLowerCase() })));
     b.append(g); d.append(b);
   };
   d.addEventListener('toggle', () => { if (d.open) fill(); }); if (d.open) fill();

@@ -293,7 +293,7 @@
     },
     {
      "cmd": "!coins",
-     "desc": "Shows your coin balance on stream for a few seconds. !balance does the same."
+     "desc": "Shows your coin balance as a pop-up on the stream for a few seconds. It does not reply in chat, so watch the stream. Everyone watching can see it. !balance does the same."
     },
     {
      "cmd": "!cashout <coins>",
@@ -310,12 +310,20 @@
    "blurb": "Buy things on the shop tabs first. Copy the commands from there.",
    "items": [
     {
+     "cmd": "!buy avatars <name>",
+     "desc": "Buy an avatar. Colours: !buy color <name>."
+    },
+    {
+     "cmd": "!buy gear <set> <piece>",
+     "desc": "Buy a piece of gear, for example !buy gear bothats radar. Spaces become colons: !buy gear botbacks great:sword. The shop tabs copy these for you."
+    },
+    {
      "cmd": "!avatar <name>",
      "desc": "Switch to an avatar you own."
     },
     {
      "cmd": "!<set> <piece>",
-     "desc": "Wear a piece of gear you own, for example !botHats crown."
+     "desc": "Wear a piece of gear you own, for example !bothats crown. Where a piece name has a space, type a colon instead: !botbacks great:sword."
     },
     {
      "cmd": "!color <name>",
