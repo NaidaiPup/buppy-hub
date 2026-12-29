@@ -157,7 +157,7 @@ function gearSet(s) {
   const fill = () => {
     if (filled) return; filled = true;
     const b = el('div', 'body'), g = el('div', 'grid');
-    items.forEach((p) => g.append(card({ name: tidy(p.name), price: s.price, img: p.img, buy: '!buy ' + s.set + ' ' + p.id, wear: '!' + s.set + ' ' + p.id })));
+    items.forEach((p) => g.append(card({ name: tidy(p.name), price: s.price, img: p.img, buy: ('!buy ' + s.set + ' ' + p.id).toLowerCase(), wear: ('!' + s.set + ' ' + p.id).toLowerCase() })));
     b.append(g); d.append(b);
   };
   d.addEventListener('toggle', () => { if (d.open) fill(); }); if (d.open) fill();
@@ -167,7 +167,7 @@ function avatarGrid(list) {
   const items = list.filter((a) => match(a.name, a.id));
   if (!items.length) return null;
   const g = el('div', 'grid');
-  items.forEach((a) => g.append(card({ name: a.name, price: a.price, img: a.img, buy: '!buy avatar ' + a.id, wear: '!avatar ' + a.id })));
+  items.forEach((a) => g.append(card({ name: a.name, price: a.price, img: a.img, buy: '!buy avatars ' + a.id, wear: '!avatar ' + a.id })));
   return g;
 }
 function section(title, small) { const h = el('h2', '', title); if (small) h.append(el('small', '', small)); return h; }
