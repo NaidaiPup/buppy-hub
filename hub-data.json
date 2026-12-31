@@ -151,87 +151,87 @@
    "items": [
     {
      "name": "strip top",
-     "price": 3000,
+     "price": 2100,
      "desc": "Top off."
     },
     {
      "name": "strip bottom",
-     "price": 4000,
+     "price": 2800,
      "desc": "Bottoms off."
     },
     {
      "name": "strip dress",
-     "price": 5000,
+     "price": 3500,
      "desc": "Dress off."
     },
     {
      "name": "strip bodysuit",
-     "price": 5000,
+     "price": 3500,
      "desc": "Bodysuit off."
     },
     {
      "name": "strip bra",
-     "price": 3500,
+     "price": 2450,
      "desc": "Bra off."
     },
     {
      "name": "strip panties",
-     "price": 4500,
+     "price": 3150,
      "desc": "Panties off."
     },
     {
      "name": "strip jacket",
-     "price": 1500,
+     "price": 1050,
      "desc": "Jacket off."
     },
     {
      "name": "strip legwear",
-     "price": 1500,
+     "price": 1050,
      "desc": "Legwear off."
     },
     {
      "name": "strip shoes",
-     "price": 1000,
+     "price": 700,
      "desc": "Shoes off."
     },
     {
      "name": "strip sleeves",
-     "price": 750,
+     "price": 550,
      "desc": "Sleeves off."
     },
     {
      "name": "strip gloves",
-     "price": 750,
+     "price": 550,
      "desc": "Gloves off."
     },
     {
      "name": "strip outfit",
-     "price": 5500,
+     "price": 3850,
      "desc": "One-piece outfits (bikini, silks) off."
     },
     {
      "name": "strip necklace",
-     "price": 500,
+     "price": 350,
      "desc": "Necklace off."
     },
     {
      "name": "strip head acc",
-     "price": 500,
+     "price": 350,
      "desc": "Head accessories off."
     },
     {
      "name": "strip body acc",
-     "price": 750,
+     "price": 550,
      "desc": "Body accessories off."
     },
     {
      "name": "strip leg acc",
-     "price": 750,
+     "price": 550,
      "desc": "Leg accessories off."
     },
     {
      "name": "naked",
-     "price": 6000,
+     "price": 4500,
      "desc": "The whole current outfit off, accessories too."
     }
    ]
