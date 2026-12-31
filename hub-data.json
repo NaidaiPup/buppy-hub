@@ -243,7 +243,17 @@
     {
      "name": "coins",
      "price": 500,
-     "desc": "Turns 500 points into 100 avatar coins."
+     "desc": "Turns 500 points into 100 avatar coins. Want more? Redeem \"coins 500\" or \"coins 1000\" for that many coins (5 points per coin). Type just \"coins\" and you get 100."
+    },
+    {
+     "name": "coins 500",
+     "price": 2500,
+     "desc": "Turns 2,500 points into 500 avatar coins."
+    },
+    {
+     "name": "coins 1000",
+     "price": 5000,
+     "desc": "Turns 5,000 points into 1,000 avatar coins."
     }
    ]
   }
@@ -289,7 +299,7 @@
    "items": [
     {
      "cmd": "!redeem coins",
-     "desc": "Turn points into coins (500 points = 100 coins)."
+     "desc": "Turn points into coins: 500 points = 100 coins. For a bigger amount type !redeem coins 500 or !redeem coins 1000. No number means 100."
     },
     {
      "cmd": "!coins",
